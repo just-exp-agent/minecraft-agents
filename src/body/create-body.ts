@@ -18,6 +18,7 @@ import {
   registerPrototypeSkills,
 } from './skills/prototype/index.js'
 import { registerNavigationSkills } from './skills/navigation/index.js'
+import { registerStrongholdSkills } from './skills/stronghold/index.js'
 
 export interface BodyDeps {
   readonly server: ServerAddress
@@ -44,6 +45,7 @@ function createBodySkills(
   const prototype = registerPrototypeSkills(registry)
   registerEndSkills(registry, ctx, deps.server.version, deps.endCrystalAccess)
   registerNavigationSkills(registry)
+  registerStrongholdSkills(registry)
   const executor = createSkillExecutor({
     agent: name,
     clock: ctx.clock,
